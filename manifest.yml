@@ -1,0 +1,26 @@
+modules:
+  jira:adminPage:
+    - key: test-forge-softserve-hello-world-admin-page
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: test-forge-softserve
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: gitHubResolver
+      handler: index.gitHubHandler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+permissions:
+  scopes:
+    - storage:app
+    - read:jira-work
+app:
+  runtime:
+    name: nodejs22.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/9cf70ed6-bfe9-4ca1-9ac4-3ff3565fc8f2
